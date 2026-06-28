@@ -1,0 +1,44 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "Compile RISC-V Core",
+            "type": "shell",
+            "command": "iverilog",
+            "args": [
+                "-g2012",
+                "-o",
+                "riscv_sim.vvp",
+                "riscv_tb.v",
+                "riscv_core.v",
+                "control_unit.v",
+                "alu.v",
+                "dmem.v",
+                "hazard_unit.v",
+                "imem.v",
+                "imm_gen.v",
+                "pipeline_regs.v",
+                "reg_file.v"
+            ],
+            "group": {
+                "kind": "build",
+                "isDefault": true
+            },
+            "problemMatcher": []
+        },
+        {
+            "label": "Run RISC-V Simulation",
+            "type": "shell",
+            "command": "vvp",
+            "args": [
+                "riscv_sim.vvp"
+            ],
+            "dependsOn": "Compile RISC-V Core",
+            "group": {
+                "kind": "test",
+                "isDefault": true
+            },
+            "problemMatcher": []
+        }
+    ]
+}

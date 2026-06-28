@@ -1,0 +1,6 @@
+# iverilog simulation outputs
+*.vvp
+*.vcd
+
+# Build directory
+build/
